@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Sakshi ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#ffd6e5;
+  font-family:'Comic Sans MS', cursive;
+}
+
+.card{
+  .card{
+  width:900px;
+  height:550px;
+  background:#ffeaf3;
+  border-radius:20px;
+  box-shadow:0 0 25px rgba(0,0,0,0.2);
+  padding:30px;
+  text-align:center;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+}
+
+p{
+  font-size:18px;
+  line-height:1.6;
+}
+
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:20px;
+  background:#ff6f91;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  margin:8px;
+}
+
+.hidden{
+  display:none;
+}
+.hidden{
+  display:none;
+}
+
+.slide{
+  animation: slideFade 0.6s ease forwards;
+}
+
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.card > div{
+  width:100%;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity 0.4s ease, transform 0.4s ease;
+}
+
+.card > div:not(.hidden){
+  opacity:1;
+  transform:translateY(0);
+}
+
+.fade-in {
+  animation: fadeZoom 0.8s ease forwards;
+}
+
+@keyframes fadeZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.card > div{
+  width:100%;
+}
+
+h1{
+  color:#d6336c;
+  font-size:34px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- SLIDE 1 -->
+<div id="s1">
+  <h1>Hey there, Sakshi 💕</h1>
+  <p>Will you be my Valentine?</p>
+  <button onclick="yes()">Yes of course</button>
+  <button onclick="no()">No thank you</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div id="s2" class="hidden slide">
+  <h1>Try again please 😢</h1>
+  <button onclick="retry()">Try Again</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div id="s3" class="hidden slide">
+  <h1>Yay, you said YES! 🎉</h1>
+  <p>I made these for you, Cutieee 💖</p>
+  <button onclick="gift1()">Gift 1</button>
+  <button onclick="gift2()">Gift 2</button>
+  <button onclick="gift3()">Gift 3</button>
+</div>
+
+<!-- SLIDE 4 : IMAGE ONLY -->
+<div id="s4" class="hidden slide">
+
+  <div style="
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100%;
+  ">
+    <img src="rose.png" class="fade-in" style="
+      max-height:480px;
+      border-radius:22px;
+      box-shadow:0 0 25px rgba(0,0,0,0.3);
+    ">
+  </div>
+
+  <div style="text-align:center;">
+    <button onclick="back()">⬅ Back</button>
+  </div>
+
+</div>
+
+<!-- SLIDE 5 : LETTER -->
+<div id="s5" class="hidden slide">
+  <h1>Words from my Heart 💌</h1>
+  <p style="padding:20px;font-size:18px; line-height:1.7;">
+
+    To my Cutieee, Sakshi ❤️<br><br>
+    From the moment you entered my life, everything felt warmer and more meaningful.
+    Loving you feels natural, peaceful, and right.<br><br>
+    This Valentine’s Week, I want to celebrate you a little more every day —
+    because choosing you is my favorite thing.<br><br>
+    Always yours,<br>
+    Jester
+  </p>
+  <button onclick="back()">Back</button>
+</div>
+
+<!-- SLIDE 6 : SONG -->
+<div id="s6" class="hidden">
+  <h1>A song for you 🎵</h1>
+  <p>Scan the QR code</p>
+  <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://youtu.be/1AoU--FMCrU">
+  <br><br>
+  <button onclick="restart()">Restart</button>
+</div>
+
+</div>
+
+<script>
+function hide(){
+  document.querySelectorAll('.card > div').forEach(d=>{
+    d.classList.add('hidden');
+    d.classList.remove('slide');
+  });
+}
+
+function show(id){
+  const el = document.getElementById(id);
+  el.classList.remove('hidden');
+
+  // force animation restart
+  void el.offsetWidth;
+  el.classList.add('slide');
+}
+
+function yes(){ hide(); show('s3'); }
+function no(){ hide(); show('s2'); }
+function retry(){ hide(); show('s1'); }
+function gift1(){ hide(); show('s4'); }
+function gift2(){ hide(); show('s5'); }
+function gift3(){ hide(); show('s6'); }
+function back(){ hide(); show('s3'); }
+function restart(){ hide(); show('s1'); }
+</script>
+
+</body>
+</html>
